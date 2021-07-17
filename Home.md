@@ -49,15 +49,15 @@ Here we can see the Eden command center is already defined as `eden-command-cent
 
 If you can't find your group ID, you might have to add your own block like the above, titled however you like. `eden-command-center` is the actor and also sequence name.
 
-Some flags:
+### Group flags
 
 - `CreateBaseActor`: Whether to create a template actor of the form `^eden-command-center-generated`. This will be output to the rules file `rules-generated.yaml`. This will not appear in game or the editor unless you inherit from it. (See `rules/vehicles.yaml` for an example.) You generally want this set to true always.
 - `ActorType`: Building/Vehicle/Decoration - This is used when generating an example actor (see below), to determine what type of unit it should behave like. If you set `CreateExampleActor` to false, this doesn't do anything.
 - `CreateExampleActor`: Whether to create an example actor that will appear in the editor and in-game. This actor is output to `rules/rules-example.yaml`. If you want to properly fill out your actor, you will set this to false and manually define your actor in `rules/vehicles.yaml` or similar.
 
-Sequence flags:
+### Sequence flags
 
-```
+```yaml
 Sequence: icon
 	Start: 1108
 	Length: 1
@@ -69,11 +69,14 @@ This sequence block looks like the regular sequence syntax but the Start actuall
 
 OffsetX and OffsetY are the manual pixel offsets if you need them.
 
+### Regenerating the sequences and rules
+
 Once you've edited your `mods\openop2\op2-groups.yaml` file, generate the sequences and rules files by running `utility.cmd` and entering the command `--create-sequences` and hit enter.
 
 If your syntax is all good it should report it's written files to:
-`sequences/sequences-generated.yaml`
-`rules/rules-generated.yaml`
-`rules/rules-example.yaml`
+
+- `sequences/sequences-generated.yaml`
+- `rules/rules-generated.yaml`
+- `rules/rules-example.yaml`
 
 Start OpenOP2, and you should see your changes in-game.

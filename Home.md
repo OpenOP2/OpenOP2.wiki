@@ -11,3 +11,19 @@ Information on modding OpenRA can be found at the [OpenRA wiki](https://github.c
 You'll also want to bookmark the [OpenRA traits page](https://docs.openra.net/en/latest/release/traits/).
 
 There's also info available at the [OpenRAModSDK wiki](https://github.com/OpenRA/OpenRAModSDK/wiki).
+
+### Tips on modding
+
+- [grepWin](https://tools.stefankueng.com/grepWin.html) can really come in handy searching in all the mod yaml for where something is referenced.
+- [Notepad++](https://notepad-plus-plus.org/downloads/) is a must.
+- You can run the code in debug mode if you download [Visual Studio Community](https://visualstudio.microsoft.com/vs/community/). Open `OpenOP2.sln` in Visual Studio, and change the launch settings for the `OpenOP2` project to something like:
+
+```
+Arguments:
+Game.Mod=openop2 Engine.EngineDir=".." Engine.ModSearchPaths=../../mods,../mods
+
+Working directory:
+<path-to>/OpenOP2/engine/bin
+```
+
+Then you can launch the game in debug mode in Visual Studio by pressing Play.

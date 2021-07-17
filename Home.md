@@ -6,7 +6,13 @@ There's also info available at the [OpenRAModSDK wiki](https://github.com/OpenRA
 
 ## Generating rules and sequences for op2 groups
 
-Outpost 2 has an unusual way of defining its sprites, with many separate overlaid images forming a single animation. This is a lot of work to define manually in the OpenRA yaml, so OpenOP2 has a utility command to do this automatically: `--create-sequences`. This reads `mods\openop2\op2-groups.yaml` and generates several output files:
+Outpost 2 has an unusual way of defining its sprites, with many separate overlaid images forming a single animation. This is a lot of work to define manually in the OpenRA yaml, so OpenOP2 has a utility command to do this automatically:
+
+```
+--create-sequences
+```
+
+This reads `mods\openop2\op2-groups.yaml` and generates several output files:
 
 - `sequences/sequences-generated.yaml`
 - `rules/rules-generated.yaml`

@@ -16,7 +16,7 @@ There's also info available at the [OpenRAModSDK wiki](https://github.com/OpenRA
 ### Tips on modding
 
 - [grepWin](https://tools.stefankueng.com/grepWin.html) can really come in handy searching in all the mod yaml for where something is referenced.
-- [Notepad++](https://notepad-plus-plus.org/downloads/) is a must.
+- [Notepad++](https://notepad-plus-plus.org/downloads/) is a must. Ensure you enable displaying whitespace when working with yaml by going to View --> Show Symbol --> Show White Space and TAB.
 - You can run the code in debug mode if you download [Visual Studio Community](https://visualstudio.microsoft.com/vs/community/). Open `OpenOP2.sln` in Visual Studio, and change the launch settings for the `OpenOP2` project to something like:
 
 ```

@@ -17,7 +17,7 @@ git pull
 git merge develop
 ```
 
-Devise a release name of the format `release-<yyyyMMdd>` like: release-20210717 
+Devise a release name of the format `release-yyyyMMdd` like: release-20210717 for July 17th, 2021.
 
 Then, make the following edit to `mods\openop2\mod.yaml`:
 

@@ -85,7 +85,8 @@ Sequence: icon
 
 - `Start`: Refers to the Group ID you obtained from the op2art viewer for your sprite.
 - `Length`: Not the number of frames, but the number of directions for that sprite. If a sprite has 8 facings, set `Length` to 8.
-- `OffsetX` and `OffsetY`: Manual pixel offsets if you need them.
+- `StartOffset`: Confusingly named, this is an angle offset for directional sprites. For Outpost 2 sprites, this is one quarter of the number of facings. So if your sprite has 16 facings, set `StartOffset` to 4, for 8 facings, set it to 2, etc.
+- `OffsetX`, `OffsetY`, `OffsetZ`: Manual world offsets if you need them.
 
 ### Regenerating the sequences and rules
 

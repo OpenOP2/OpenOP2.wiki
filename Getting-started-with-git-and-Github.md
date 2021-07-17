@@ -1,6 +1,10 @@
 To get started with making changes to the OpenOP2 mod, first you'll need a git client.
 
-I recommend [SourceTree](https://www.sourcetreeapp.com/). Download that, install Git for Windows sub-package, skip the BitBucket integration, enter some base details, and then click the Clone button to clone the OpenOP2 repo to your machine.
+I recommend [SourceTree](https://www.sourcetreeapp.com/). Download that, install Git for Windows sub-package (add it to your PATH), skip the BitBucket integration, enter some base details, and you should be good to go.
+
+You can read the [SourceTree setup guide and documentation here](https://confluence.atlassian.com/get-started-with-sourcetree).
+
+Once you're ready, click the Clone button to start cloning the OpenOP2 repo to your machine.
 
 You'll need the Github repo address, go to the [main repo page](https://github.com/OpenOP2/OpenOP2) and click the green `Code` button to get the URL of your repo.
 
@@ -29,3 +33,7 @@ Typically, once your changes are good, you will `Push` your branch to Github. Th
 Fill in some details in your pull request, then save it. Post a link to your pull request in the OpenOP2 discord and ask someone to review it. They can suggest changes or just approve it. Once approved, you can merge your branch into `develop` and delete Github's copy of your branch.
 
 Once you're done with your branch, go back in to SourceTree and `Checkout develop` again, and `Pull` again to obtain the newly-merged changes.
+
+You can read the [git documentation](https://git-scm.com/book/en/v2) if you want more details of how pushing, pulling, and merging works.
+
+There is also the [git workflow documentation](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow) which describes good practice for working with branches and creating releases.

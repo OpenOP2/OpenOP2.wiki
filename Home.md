@@ -7,4 +7,6 @@ This page documents some things necessary to get you working with OpenOP2.
 
 Information on modding OpenRA can be found at the [OpenRA wiki](https://github.com/OpenRA/OpenRA/wiki).
 
+You'll also want to bookmark the [OpenRA traits page](https://docs.openra.net/en/latest/release/traits/).
+
 There's also info available at the [OpenRAModSDK wiki](https://github.com/OpenRA/OpenRAModSDK/wiki).

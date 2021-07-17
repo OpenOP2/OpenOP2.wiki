@@ -4,7 +4,17 @@ This page documents some things necessary to get you working with OpenOP2.
 
 There's also info available at the [OpenRAModSDK wiki](https://github.com/OpenRA/OpenRAModSDK/wiki).
 
-## Adding/Modifying units
+## Generating rules and sequences for op2 groups
+
+Outpost 2 has an unusual way of defining its sprites, with many separate overlaid images forming a single animation. This is a lot of work to define manually in the OpenRA yaml, so OpenOP2 has a utility command to do this automatically: `--create-sequences`. This reads `mods\openop2\op2-groups.yaml` and generates several output files:
+
+- `sequences/sequences-generated.yaml`
+- `rules/rules-generated.yaml`
+- `rules/rules-example.yaml`
+
+It is not recommended to edit these files. Instead, control what yaml is output into these files by changing the yaml in `mods\openop2\op2-groups.yaml`. This will be explained below.
+
+### Getting an OP2 group into OpenOP2
 
 ![op2art viewer](https://drogoganor.net/op2/wiki/op2artviewer.png)
 
@@ -51,6 +61,14 @@ If you can't find your group ID, you might have to add your own block like the a
 
 ### Group flags
 
+```yaml
+eden-command-center:
+	ActorType: Building
+	CreateBaseActor: True
+	CreateExampleActor: False
+...
+```
+
 - `CreateBaseActor`: Whether to create a template actor of the form `^eden-command-center-generated`. This will be output to the rules file `rules-generated.yaml`. This will not appear in game or the editor unless you inherit from it. (See `rules/vehicles.yaml` for an example.) You generally want this set to true always.
 - `ActorType`: Building/Vehicle/Decoration - This is used when generating an example actor (see below), to determine what type of unit it should behave like. If you set `CreateExampleActor` to false, this doesn't do anything.
 - `CreateExampleActor`: Whether to create an example actor that will appear in the editor and in-game. This actor is output to `rules/rules-example.yaml`. If you want to properly fill out your actor, you will set this to false and manually define your actor in `rules/vehicles.yaml` or similar.
@@ -58,16 +76,18 @@ If you can't find your group ID, you might have to add your own block like the a
 ### Sequence flags
 
 ```yaml
+...
 Sequence: icon
 	Start: 1108
 	Length: 1
 	OffsetX: -23
 	OffsetY: -23
+...
 ```
 
-This sequence block looks like the regular sequence syntax but the Start actually refers to the Group ID you obtained from the op2art viewer for your sprite. The Length is not the number of frames, but the number of directions for that sprite. If a sprite has 8 facings, set `Length` to 8.
-
-OffsetX and OffsetY are the manual pixel offsets if you need them.
+- `Start`: Refers to the Group ID you obtained from the op2art viewer for your sprite.
+- `Length`: Not the number of frames, but the number of directions for that sprite. If a sprite has 8 facings, set `Length` to 8.
+- `OffsetX` and `OffsetY`: Manual pixel offsets if you need them.
 
 ### Regenerating the sequences and rules
 

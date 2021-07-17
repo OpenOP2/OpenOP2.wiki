@@ -40,9 +40,8 @@ Stage and commit this file to your `master` branch.
 Tag `master` with your release name: `release-20210717`.
 
 ```
-git tag release-20210717
+git tag -a release-20210717 -m "release-20210717"
 ```
-(probably)
 
 Push master (`git push`).
 

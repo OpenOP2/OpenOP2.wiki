@@ -2,7 +2,7 @@ For the sake of getting OpenOP2 up and running, I have populated `mods\openop2\o
 
 `op2-groups.yaml` is the main file you will want to work with for getting original sprites into OpenOP2. I have explained how to use this file in some capacity in [this wiki page](Generating-rules-and-sequences-from-Outpost-2-groups). But this page will show a typical example of how to take one of my generated "example" actors and customize it in it's own separate yaml file.
 
-First, we will look at the Earthworker. In the current build, if you hover over the Earthworker you can see it's called "Example Actor":
+First, we will look at the Earthworker. In the current build, if you hover over the Earthworker you can see it's called "Example Vehicle":
 
 ![example vehicle](https://drogoganor.net/op2/wiki/example-vehicle.png)
 

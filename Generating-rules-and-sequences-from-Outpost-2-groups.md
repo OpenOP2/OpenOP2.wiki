@@ -1,16 +1,20 @@
-Outpost 2 has an unusual way of defining its sprites, with many separate overlaid images forming a single animation. This is a lot of work to define manually in the OpenRA yaml, so OpenOP2 has a utility command to do this automatically:
+Outpost 2 has an unusual way of defining its sprites, with many separate overlaid images forming a single animation. This is a lot of work for us to write out manually in the OpenRA yaml, so I have written a utility command to do this automatically:
 
 ```
 --create-sequences
 ```
 
-This reads `mods\openop2\op2-groups.yaml` and generates several output files:
+This reads `mods\openop2\op2-groups.yaml` which in turn reads the Outpost 2 file `op2_art.prt` in order to generate sequences and actor stubs.
+
+You can edit `mods\openop2\op2-groups.yaml` as you need.
+
+Running the command will generate several output files:
 
 - `sequences/sequences-generated.yaml`
 - `rules/rules-generated.yaml`
 - `rules/rules-example.yaml`
 
-It is not recommended to edit these files. Instead, control what yaml is output into these files by changing the yaml in `mods\openop2\op2-groups.yaml`. This will be explained below.
+You shouldn't edit these files Instead, control what yaml is output into these files by changing the yaml in `mods\openop2\op2-groups.yaml`. This will be explained below.
 
 ### Getting an Outpost 2 group into OpenOP2
 

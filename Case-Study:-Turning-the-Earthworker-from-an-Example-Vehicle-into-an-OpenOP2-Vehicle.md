@@ -86,7 +86,7 @@ To:
 
 And then re-run the Utility command `--create-sequences` (by running `utility.cmd` in the root directory).
 
-## Creating your own Earthworker actor
+### Creating your own Earthworker actor
 
 Next, you'll need to add a definition to the file `mods\openop2\rules\vehicles.yaml`. There are already definitions in this file that you can examine if you need a guide. For this example we will add an entry much like the example file actor earlier:
 

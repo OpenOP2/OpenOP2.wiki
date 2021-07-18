@@ -6,6 +6,8 @@ First, we will look at the Earthworker. In the current build, if you hover over 
 
 ![example vehicle](https://drogoganor.net/op2/wiki/example-vehicle.png)
 
+### Where is this actor defined?
+
 If we open the file `mods\openop2\rules\rules-example.yaml` and search for "earthworker", we find this entry:
 
 ```
@@ -42,6 +44,8 @@ Refers to an template definition included at the top of this generated file:
 ```
 
 Note that you shouldn't edit this file. This is a generated file containing the bare minimum set of [traits](https://docs.openra.net/en/latest/release/traits/) needed to get this unit working in-game on a basic level.
+
+### Getting rid of the example actor
 
 So how do we customize our Earthworker? Make it move faster, change the cost, make it actually do something?? Well, we have to alter the groups file (`mods\openop2\op2-groups.yaml`).
 
@@ -81,6 +85,8 @@ To:
 ```
 
 And then re-run the Utility command `--create-sequences` (by running `utility.cmd` in the root directory).
+
+## Creating your own Earthworker actor
 
 Next, you'll need to add a definition to the file `mods\openop2\rules\vehicles.yaml`. There are already definitions in this file that you can examine if you need a guide. For this example we will add an entry much like the example file actor earlier:
 
@@ -126,4 +132,4 @@ plymouth-earthworker:
 	Inherits: ^Earthworker
 ```
 
-And that's it! Your earthworker should be available to be built in game, and will have the properties you set in the `^Earthworker` template.
+And that's it! Your Earthworker should be available to be built in game, and will have the properties you set in the `^Earthworker` template.

@@ -1,6 +1,6 @@
-For the sake of getting OpenOP2 up and running, I have populated `mods\openop2\op2-groups.yaml` with a lot of group definitions to populate our generated sequences and rules files.
+For the sake of getting OpenOP2 up and running, I have populated `mods\openop2\op2-groups.yaml` (the "groups file") with a lot of group definitions to populate our generated sequences and rules files.
 
-`op2-groups.yaml` is the main file you will want to work with for getting original sprites into OpenOP2. I have explained how to use this file in some capacity in [this wiki page](Generating-rules-and-sequences-from-Outpost-2-groups). But this page will show a typical example of how to take one of my generated "example" actors and customize it in it's own separate yaml file.
+The groups file is the main file you will want to work with for getting original sprites into OpenOP2. I have explained how to use this file in some capacity in [this wiki page](Generating-rules-and-sequences-from-Outpost-2-groups). But this page will show a typical example of how to take one of my generated "example" actors and customize it in it's own separate yaml file.
 
 First, we will look at the Earthworker. In the current build, if you hover over the Earthworker you can see it's called "Example Vehicle":
 
@@ -41,11 +41,9 @@ Refers to an template definition included at the top of this generated file:
 		Speed: 78
 ```
 
-This is just a bare minimum set of (traits)[https://docs.openra.net/en/latest/release/traits/] needed to get this unit working in-game on a basic level.
+Note that you shouldn't edit this file. This is a generated file containing the bare minimum set of [traits](https://docs.openra.net/en/latest/release/traits/) needed to get this unit working in-game on a basic level.
 
-But what if we want to customize our Earthworker? Make it move faster, change the cost, make it actually do something??
-
-Well, first we want to get rid of this example actor from the file `mods\openop2\rules\rules-example.yaml`. To do this, we will edit our groups file (`mods\openop2\op2-groups.yaml`).
+So how do we customize our Earthworker? Make it move faster, change the cost, make it actually do something?? Well, we have to alter the groups file (`mods\openop2\op2-groups.yaml`).
 
 Open this file and search for "Earthworker":
 
@@ -84,7 +82,7 @@ To:
 
 And then re-run the Utility command `--create-sequences` (by running `utility.cmd` in the root directory).
 
-Next, you'll need to add a definition to the file `mods\openop2\rules\vehicles.yaml` much like the example actor:
+Next, you'll need to add a definition to the file `mods\openop2\rules\vehicles.yaml`. There are already definitions in this file that you can examine if you need a guide. For this example we will add an entry much like the example file actor earlier:
 
 ```
 eden-earthworker:
@@ -118,7 +116,7 @@ Note that `^StubVehicle` is now `^Earthworker`. This is the template of how eart
 		Speed: 72
 ```
 
-Now, you can customize this `^Earthworker` template as you need to.
+Now, you can customize this `^Earthworker` template as you need to. Try setting the Mobile: Speed property to something really high!
 
 Later you will also need a block for the Plymouth earthworker, something like:
 
@@ -129,5 +127,3 @@ plymouth-earthworker:
 ```
 
 And that's it! Your earthworker should be available to be built in game, and will have the properties you set in the `^Earthworker` template.
-
-Try setting the Mobile: Speed trait to something really high and re-run the game to see how it goes.

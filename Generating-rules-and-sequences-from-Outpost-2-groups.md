@@ -1,20 +1,22 @@
-Outpost 2 has an unusual way of defining its sprites, with many separate overlaid images forming a single animation. This is a lot of work for us to write out manually in the OpenRA yaml, so I have written a utility command to do this automatically:
+Outpost 2 has an unusual way of defining its sprites, with many separate overlaid images forming a single animation. The sprites are defined in the Outpost 2 file `op2_art.prt`. It would be lot of work for us to convert this data manually to OpenRA's sequence format, so instead we have a mapping file and a utility command that reads the mapping file and `op2_art.prt`, and spits out OpenRA compatible sequence yaml (and rules yaml too).
 
+The mapping file is the one you'll be working with - it's located at:
+```
+mods\openop2\op2-groups.yaml
+```
+
+Edit this file, and run the file `create-sequences.cmd` (Windows only), or run the utility command:
 ```
 --create-sequences
 ```
 
-This reads `mods\openop2\op2-groups.yaml` which in turn reads the Outpost 2 file `op2_art.prt` in order to generate sequences and actor stubs.
-
-You can edit `mods\openop2\op2-groups.yaml` as you need.
-
-Running the command will generate several output files:
+This will read your modified `mods\openop2\op2-groups.yaml` and the Outpost 2 file `op2_art.prt` and generate several output files:
 
 - `sequences/sequences-generated.yaml`
 - `rules/rules-generated.yaml`
 - `rules/rules-example.yaml`
 
-You shouldn't edit these files Instead, control what yaml is output into these files by changing the yaml in `mods\openop2\op2-groups.yaml`. This will be explained below.
+You shouldn't edit these files directly! You will need to modify the mapping file instead. If there's something output to these files that you don't want to happen, you might want to talk to me on Discord and I'll see if I can sort out what you need.
 
 ### Getting an Outpost 2 group into OpenOP2
 
@@ -22,7 +24,7 @@ You shouldn't edit these files Instead, control what yaml is output into these f
 
 To add or modify a unit, first you'll need to find the art using the `op2art Viewer`, an Output 2 utility which can be found elsewhere. Find it and make note of the group ID (in the image above, it's 1845).
 
-Then, edit `mods\openop2\op2-groups.yaml` and search for that ID:
+Then, edit your mapping file `mods\openop2\op2-groups.yaml` and search for that ID:
 
 ```yaml
 eden-command-center:
@@ -95,7 +97,9 @@ Sequence: icon
 
 ### Regenerating the sequences and rules
 
-Once you've edited your `mods\openop2\op2-groups.yaml` file, generate the sequences and rules files by running `utility.cmd` and entering the command `--create-sequences` and hit enter.
+Once you've edited your `mods\openop2\op2-groups.yaml` file, always remember to generate the sequences and rules files.
+
+You can do this by running `utility.cmd` and entering the command `--create-sequences`, or you can run Windows cmdlet at: `mods\openop2\create-sequences.cmd`.
 
 If your syntax is all good it should report it's written files to:
 

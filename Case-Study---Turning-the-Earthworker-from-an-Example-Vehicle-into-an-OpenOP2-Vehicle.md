@@ -1,6 +1,6 @@
-For the sake of getting OpenOP2 up and running, I have populated `mods\openop2\op2-groups.yaml` (the "groups file") with a lot of group definitions to populate our generated sequences and rules files.
+For the sake of getting OpenOP2 up and running, I have populated `mods\openop2\op2-groups.yaml` (the "mapping file") with a lot of group definitions to populate our generated sequences and rules files.
 
-The groups file is the main file you will want to work with for getting original sprites into OpenOP2. I have explained how to use this file in some capacity in [this wiki page](Generating-rules-and-sequences-from-Outpost-2-groups). But this page will show a typical example of how to take one of my generated "example" actors and customize it in it's own separate yaml file.
+The mapping file is the main file you will want to work with for getting original sprites into OpenOP2. I have explained how to use this file in some capacity in [this wiki page](Generating-rules-and-sequences-from-Outpost-2-groups). But this page will show a typical example of how to take one of my generated "example" actors and customize it in it's own separate yaml file.
 
 First, we will look at the Earthworker. In the current build, if you hover over the Earthworker you can see it's called "Example Vehicle":
 
@@ -47,7 +47,7 @@ Note that you shouldn't edit this file. This is a generated file containing the 
 
 ### Getting rid of the example actor
 
-So how do we customize our Earthworker? Make it move faster, change the cost, make it actually do something?? Well, we have to alter the groups file (`mods\openop2\op2-groups.yaml`).
+So how do we customize our Earthworker? Make it move faster, change the cost, make it actually do something?? Well, we have to alter the mapping file (`mods\openop2\op2-groups.yaml`).
 
 Open this file and search for "Earthworker":
 

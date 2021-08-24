@@ -21,6 +21,9 @@ There's also info available at the [OpenRAModSDK wiki](https://github.com/OpenRA
 - You can run the code in debug mode if you download [Visual Studio Community](https://visualstudio.microsoft.com/vs/community/). Open `OpenOP2.sln` in Visual Studio, and change the launch settings for the `OpenOP2` project to something like:
 
 ```
+Exe:
+engine\bin\OpenRA.exe
+
 Arguments:
 Game.Mod=openop2 Engine.EngineDir=".." Engine.ModSearchPaths=../../mods,../mods
 

@@ -47,44 +47,15 @@ Note that you shouldn't edit this file. This is a generated file containing the 
 
 ### Getting rid of the example actor
 
-So how do we customize our Earthworker? Make it move faster, change the cost, make it actually do something?? Well, we have to alter the mapping file (`mods\openop2\op2-groups.yaml`).
-
-Open this file and search for "Earthworker":
+Currently, there's a bunch of "example actors" defined that don't do anything. I generated these actors just to ensure they would appear in-game, but if you want to implement them properly, you'll need to remove the example actor from `mods\openop2\rules\vehicles-example.yaml`. Just search for "earthworker" and remove the definitions:
 
 ```
 eden-earthworker:
-	ActorType: Vehicle
-	CreateBaseActor: True
-	CreateExampleActor: True
-	GroupIndexRemapping: 0,2,1,3,6,7,5,4
-	Sets:
-		Sequence: idle
-			Start: 1811
-			StartOffset: 2
-			Length: 8
-		Sequence: idle2
-			Start: 1146
-			StartOffset: 2
-			Length: 8
-		Sequence: build
-			Start: 1703
-			StartOffset: 2
-			Length: 8
-```
+	Inherits [....]
 
-Change this line:
-
+plymouth-earthworker:
+	Inherits [....]
 ```
-	CreateExampleActor: True
-```
-
-To:
-
-```
-	CreateExampleActor: False
-```
-
-And then re-run the Utility command `--create-sequences` (by running `utility.cmd` in the root directory).
 
 ### Creating your own Earthworker actor
 
@@ -96,7 +67,7 @@ eden-earthworker:
 	Inherits: ^Earthworker
 ```
 
-Note that `^StubVehicle` is now `^Earthworker`. This is the template of how earthworkers will behave for both Eden and Plymouth. You'll need to create it. Go to the top of the file and create your own template for the earthworker, something like so:
+The `^Earthworker` definition is stored in `mods\openop2\rules\defaults.yaml`. This is the template of how earthworkers will behave for both Eden and Plymouth. It should look something like so (if not, you'll need to add it):
 
 ```
 ^Earthworker:

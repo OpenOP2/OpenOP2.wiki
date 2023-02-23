@@ -6,55 +6,16 @@ First, we will look at the Earthworker. In the current build, if you hover over 
 
 ![example vehicle](https://drogoganor.net/op2/wiki/example-vehicle.png)
 
-### Where is this actor defined?
-
-If we open the file `mods\openop2\rules\rules-example.yaml` and search for "earthworker", we find this entry:
-
-```
-eden-earthworker:
-	Inherits@generated: ^eden-earthworker-generated
-	Inherits: ^StubVehicle
-```
-
-This is where this actor is currently defined. The line:
-
-```
-	Inherits: ^StubVehicle
-```
-
-Refers to an template definition included at the top of this generated file:
-
-```
-^StubVehicle:
-	Inherits: ^Vehicle
-	Tooltip:
-		Name: Example Vehicle
-	Selectable:
-		Class: E1
-	Voiced:
-		VoiceSet: GenericVoice
-	Valued:
-		Cost: 150
-	Health:
-		HP: 100
-	RevealsShroud:
-		Range: 8c0
-	Mobile:
-		Speed: 78
-```
-
-Note that you shouldn't edit this file. This is a generated file containing the bare minimum set of [traits](https://docs.openra.net/en/latest/release/traits/) needed to get this unit working in-game on a basic level.
-
 ### Getting rid of the example actor
 
 Currently, there's a bunch of "example actors" defined that don't do anything. I generated these actors just to ensure they would appear in-game, but if you want to implement them properly, you'll need to remove the example actor from `mods\openop2\rules\vehicles-example.yaml`. Just search for "earthworker" and remove the definitions:
 
 ```
 eden-earthworker:
-	Inherits [....]
+	Inherits@generated: ^eden-earthworker-generated
+	Inherits: ^StubVehicle
 
-plymouth-earthworker:
-	Inherits [....]
+(and plymouth-earthworker, too)
 ```
 
 ### Creating your own Earthworker actor
